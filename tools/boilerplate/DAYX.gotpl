@@ -21,9 +21,9 @@ func (d *Day) PrepareData(filepath string) {
 	if filepath == "" {
 		log.Fatalf("Missing input file")
 	}
-	data := fileutil.ReadFileToArray(filepath, "\n")
+	lines := fileutil.ReadFileToArray(filepath, "\n")
 
-	d.data = data
+	d.data = lines
 
 	return
 }

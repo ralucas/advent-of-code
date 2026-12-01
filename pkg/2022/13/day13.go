@@ -40,15 +40,15 @@ func (d *Day) PrepareData(filepath string) {
 
 func (d *Day) Part1() interface{} {
 	for _, pair := range d.pairs {
-		left, right := pair[0], pair[1]
+		left, _ := pair[0], pair[1]
 
 		for i := range left {
 			lel := left[i]
 			if lel.IsLeaf() {
-				
 			}
 		}
 	}
+	return nil
 }
 
 func (d *Day) Part2() interface{} {

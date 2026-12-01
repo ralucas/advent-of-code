@@ -1,5 +1,22 @@
 package sort
 
+type Value interface {
+	string | rune | byte | int | float32 | float64 | any
+}
+
+type Tuple[T Value] struct {
+	Val  Value
+	Rank int
+}
+
+type Comparator[T Value] func(a, b Tuple[T]) int
+
+func SortTuple[T Value](in []Tuple[T], cmp Comparator[T]) []Tuple[T] {
+	qsortWithComparator(in, 0, len(in)-1, cmp)
+
+	return in
+}
+
 func QSort(vi []int) []int {
 	vlen := len(vi)
 
@@ -41,6 +58,29 @@ func qsort(vi []int, lower int, upper int) {
 
 	qsort(vi, lower, i-1)
 	qsort(vi, i+1, upper)
+}
+
+func qsortWithComparator[T Value](in []Tuple[T], lower int, upper int, cmp Comparator[T]) {
+	if lower >= upper {
+		return
+	}
+
+	pivot := upper
+
+	i := lower - 1
+
+	for j := lower; j < upper; j++ {
+		if cmp(in[j], in[pivot]) == -1 {
+			i += 1
+			in[i], in[j] = in[j], in[i]
+		}
+	}
+
+	i += 1
+	in[i], in[upper] = in[upper], in[i]
+
+	qsortWithComparator(in, lower, i-1, cmp)
+	qsortWithComparator(in, i+1, upper, cmp)
 }
 
 func MergeSort(vi []int) []int {
