@@ -4,7 +4,7 @@ import (
 	"log"
 
 	fileutil "github.com/ralucas/advent-of-code/pkg/util/file"
-	
+
 	arrayutil "github.com/ralucas/advent-of-code/pkg/util/array"
 	// bitutil "github.com/ralucas/advent-of-code/pkg/util/bit"
 	// mathutil "github.com/ralucas/advent-of-code/pkg/util/math"
@@ -23,8 +23,6 @@ func (d *Day) PrepareData(filepath string) {
 	lines := fileutil.ReadFileToArray(filepath, "\n")
 
 	d.data = arrayutil.MapToInt(lines)
-
-	return
 }
 
 func (d *Day) Part1() interface{} {
@@ -40,7 +38,7 @@ func (d *Day) Part1() interface{} {
 func (d *Day) Part2() interface{} {
 	svals := d.sortedValues()
 	result := 1
-	for i := len(svals)-1; i > len(svals) - 4; i-- {
+	for i := len(svals) - 1; i > len(svals)-4; i-- {
 		result *= svals[i].Val.(int)
 	}
 
@@ -62,7 +60,7 @@ func (d *Day) sortedValues() []sortutil.Tuple[int] {
 	i := 0
 	for k, cnt := range counts {
 		t := sortutil.Tuple[int]{
-			Val: k,
+			Val:  k,
 			Rank: cnt,
 		}
 		vals[i] = t

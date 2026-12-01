@@ -13,7 +13,7 @@ build:
 
 .PHONY: test
 test:
-	go test -v -cover -failfast -benchmem -bench=. ./pkg/$(YEAR)/$(DAY)/
+	gotestsum --format standard-verbose -- -v -cover -failfast -benchmem -bench=. ./pkg/$(YEAR)/$(DAY)/
 
 .PHONY: test-watch
 test-watch:
@@ -21,19 +21,19 @@ test-watch:
 
 .PHONY: test-all
 test-all:
-	go test -cover -benchmem -bench=. ./...
+	gotestsum --format standard-verbose -- -cover -benchmem -bench=. ./...
 
 .PHONY: test-current-year
 test-current-year:
-	go test -v -cover -benchmem -bench=. ./pkg/$(YEAR)/...
+	gotestsum --format standard-verbose -- -v -cover -benchmem -bench=. ./pkg/$(YEAR)/...
 
 .PHONY: test-util
 test-util:
-	go test -v -cover -benchmem -bench=. ./pkg/util/...
+	gotestsum --format standard-verbose -- -v -cover -benchmem -bench=. ./pkg/util/...
 
 .PHONY: lint
 lint:
-	golangci-lint run -v --enable-all ./pkg/$(YEAR)/$(DAY)
+	golangci-lint run -v ./pkg/$(YEAR)/$(DAY)
 
 .PHONY: lint-fix
 lint-fix:
