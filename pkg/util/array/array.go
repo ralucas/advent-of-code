@@ -21,6 +21,16 @@ func Map(vs []string, cb func(string, int) string) []string {
 	return m
 }
 
+func MapTo[T Any](vs []string, cb func(string, int) T) []T {
+	m := make([]T, len(vs))
+
+	for i, s := range vs {
+		m[i] = cb(s, i)
+	}
+
+	return m
+}
+
 func MapToInt2(vs []string, cb func(string, int) int) []int {
 	m := make([]int, len(vs))
 
@@ -267,4 +277,19 @@ func Remove(vi []interface{}, index int) []interface{} {
 	}
 
 	return append(vi[:index], vi[index+1:]...)
+}
+
+func Counts[T Any](vi []T) map[T]int {
+	m := make(map[T]int)
+
+	for _, v := range vi {
+		_, ok := m[v]
+		if ok {
+			m[v] += 1
+		} else {
+			m[v] = 1
+		}
+	}
+
+	return m
 }

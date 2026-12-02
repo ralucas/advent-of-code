@@ -10,7 +10,7 @@ import (
 )
 
 func TestCQueue(t *testing.T) {
-	t.Skip("skipping cqueue test, needs fixed")
+	t.Skip("skipping for now")
 	var wg sync.WaitGroup
 	q := queue.NewCQueue(5)
 	var errors []error
@@ -18,9 +18,9 @@ func TestCQueue(t *testing.T) {
 		wg.Add(1)
 		go func(idx int) {
 			err := q.Push(fmt.Sprintf("hello: %d", idx))
-			// fmt.Printf("trying %d\n", idx)
+			fmt.Printf("trying %d\n", idx)
 			if err != nil {
-				// fmt.Printf("push err [%d]: %v\n", idx, err)
+				fmt.Printf("push err [%d]: %v\n", idx, err)
 				errors = append(errors, err)
 			}
 			wg.Done()

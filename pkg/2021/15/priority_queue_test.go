@@ -3,6 +3,8 @@ package day15_test
 import (
 	"testing"
 
+	day15 "github.com/ralucas/advent-of-code/pkg/2021/15"
+
 	"github.com/stretchr/testify/assert"
 )
 
