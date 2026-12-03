@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"sync"
-	"sync/atomic"
 )
 
 var (
@@ -18,7 +17,7 @@ type CQueue struct {
 	head int
 	tail int
 	size int
-	full *atomic.Bool
+	len  int
 }
 
 func NewCQueue(size int) *CQueue {
@@ -28,8 +27,9 @@ func NewCQueue(size int) *CQueue {
 		q:    q,
 		head: 0,
 		tail: 0,
+		len:  0,
+		size: size,
 		mu:   &sync.RWMutex{},
-		full: &atomic.Bool{},
 	}
 }
 
@@ -38,7 +38,7 @@ func (q *CQueue) String() string {
 }
 
 func (q *CQueue) isEmpty() bool {
-	return q.tail == q.head
+	return q.len == 0
 }
 
 func (q *CQueue) Pop() (string, error) {
@@ -57,49 +57,34 @@ func (q *CQueue) Pop() (string, error) {
 	q.q[q.head] = ""
 	q.head += 1
 
-	q.setFull()
+	q.len -= 1
 
 	return val, nil
 }
 
-func (q *CQueue) setFull() bool {
-	if q.head > q.tail && (q.head-q.tail == 1) {
-		fmt.Printf("full 1")
-		return q.full.Swap(true)
-	}
-
-	if q.head < q.tail && (q.tail-q.head == len(q.q)) {
-		fmt.Printf("full 2")
-		return q.full.Swap(true)
-	}
-
-	if q.tail == len(q.q) && q.head == 0 {
-		fmt.Printf("full 3")
-		return q.full.Swap(true)
-	}
-
-	return q.full.CompareAndSwap(q.full.Load(), false)
+func (q *CQueue) isFull() bool {
+	return q.len == q.size
 }
 
 func (q *CQueue) Push(s string) error {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 
-	if q.full.Load() {
+	if q.isFull() {
 		return ErrQueueFull
-	}
-
-	if q.tail == len(q.q) && q.head > 0 {
-		q.tail = 0
 	}
 
 	q.q[q.tail] = s
 
-	q.setFull()
-
 	if q.tail+1 != q.head {
 		q.tail += 1
 	}
+
+	if q.tail == len(q.q) {
+		q.tail = 0
+	}
+
+	q.len += 1
 
 	return nil
 }

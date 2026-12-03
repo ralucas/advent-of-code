@@ -67,11 +67,11 @@ func (d *Day) sortedValues() []sortutil.Tuple[int] {
 		i += 1
 	}
 
-	return sortutil.SortTuple(vals, func(a, b sortutil.Tuple[int]) int {
+	return sortutil.SortTuple(vals, func(a, b sortutil.Tuple[int]) bool {
 		if a.Rank > b.Rank {
-			return -1
+			return true
 		}
-		return 1
+		return false
 	})
 
 }
