@@ -24,8 +24,6 @@ func (d *Day) PrepareData(filepath string) {
 	lines := fileutil.ReadFileToArray(filepath, "\n")
 
 	d.data = lines
-
-	return
 }
 
 func (d *Day) Part1() interface{} {

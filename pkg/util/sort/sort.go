@@ -10,9 +10,16 @@ type Tuple[T Value] struct {
 	Rank   int
 }
 
-type Comparator[T Value] func(a, b Tuple[T]) bool
+type TupleComparator[T Value] func(a, b Tuple[T]) bool
+type Comparator[T Value] func(a, b T) bool
 
-func SortTuple[T Value](in []Tuple[T], cmp Comparator[T]) []Tuple[T] {
+func SortTuple[T Value](in []Tuple[T], cmp TupleComparator[T]) []Tuple[T] {
+	qsortTuple(in, 0, len(in)-1, cmp)
+
+	return in
+}
+
+func Sort[T Value](in []T, cmp Comparator[T]) []T {
 	qsortWithComparator(in, 0, len(in)-1, cmp)
 
 	return in
@@ -61,7 +68,7 @@ func qsort(vi []int, lower int, upper int) {
 	qsort(vi, i+1, upper)
 }
 
-func qsortWithComparator[T Value](in []Tuple[T], lower int, upper int, cmp Comparator[T]) {
+func qsortWithComparator[T Value](in []T, lower int, upper int, cmp Comparator[T]) {
 	if lower >= upper {
 		return
 	}
@@ -82,6 +89,29 @@ func qsortWithComparator[T Value](in []Tuple[T], lower int, upper int, cmp Compa
 
 	qsortWithComparator(in, lower, i-1, cmp)
 	qsortWithComparator(in, i+1, upper, cmp)
+}
+
+func qsortTuple[T Value](in []Tuple[T], lower int, upper int, cmp TupleComparator[T]) {
+	if lower >= upper {
+		return
+	}
+
+	pivot := upper
+
+	i := lower - 1
+
+	for j := lower; j < upper; j++ {
+		if cmp(in[j], in[pivot]) {
+			i += 1
+			in[i], in[j] = in[j], in[i]
+		}
+	}
+
+	i += 1
+	in[i], in[upper] = in[upper], in[i]
+
+	qsortTuple(in, lower, i-1, cmp)
+	qsortTuple(in, i+1, upper, cmp)
 }
 
 func MergeSort(vi []int) []int {

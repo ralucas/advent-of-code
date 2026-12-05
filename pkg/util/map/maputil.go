@@ -1,7 +1,7 @@
 package maputil
 
 type Any interface {
-	string | int
+	string | int | rune
 }
 
 func Values[T Any](m map[T]T) []T {

@@ -66,6 +66,18 @@ func (s *Set[T]) Has(element T) (exists bool) {
 	return ok
 }
 
+func (s *Set[T]) Keys() []T {
+	keys := make([]T, len(s.values))
+
+	i := 0
+	for k, _ := range s.values {
+		keys[i] = k
+		i += 1
+	}
+
+	return keys
+}
+
 func (s *Set[T]) Print() string {
 	var sb strings.Builder
 

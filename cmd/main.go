@@ -31,9 +31,8 @@ func getFile() string {
 func run(runner aoc.AOC, inputFile string) {
 	runner.PrepareData(inputFile)
 	part1 := runner.Part1()
-	part2 := runner.Part2()
-
 	fmt.Println("  Part 1:", part1)
+	part2 := runner.Part2()
 	fmt.Println("  Part 2:", part2)
 }
 
