@@ -12,3 +12,13 @@ func Values[T Any](m map[T]T) []T {
 
 	return output
 }
+
+func Append[T Any](m map[T][]T, key T, values ...T) map[T][]T {
+	if _, ok := m[key]; ok {
+		m[key] = append(m[key], values...)
+	} else {
+		m[key] = values
+	}
+
+	return m
+}

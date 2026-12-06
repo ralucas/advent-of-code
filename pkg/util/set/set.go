@@ -78,7 +78,21 @@ func (s *Set[T]) Keys() []T {
 	return keys
 }
 
+// deprecated
 func (s *Set[T]) Print() string {
+	var sb strings.Builder
+
+	sb.WriteString("[")
+	for k := range s.values {
+		ws := fmt.Sprintf(" %+v", k)
+		sb.WriteString(ws)
+	}
+	sb.WriteString(" ]")
+
+	return sb.String()
+}
+
+func (s *Set[T]) String() string {
 	var sb strings.Builder
 
 	sb.WriteString("[")

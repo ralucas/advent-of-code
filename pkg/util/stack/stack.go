@@ -6,14 +6,18 @@ import (
 	"strings"
 )
 
-type Stack[T comparable] struct {
+type Any interface {
+	any | int | string
+}
+
+type Stack[T Any] struct {
 	values []T
 	ptr    int
 	size   int
 }
 
 // New creates a new Stack with the given values.
-func New[T comparable](ss ...T) *Stack[T] {
+func New[T Any](ss ...T) *Stack[T] {
 	return &Stack[T]{
 		values: ss,
 		size:   len(ss),
@@ -85,7 +89,22 @@ func (s *Stack[T]) Peek() T {
 }
 
 // Print returns a string representation of the stack
+// deprecated
 func (s *Stack[T]) Print() string {
+	var sb strings.Builder
+
+	sb.WriteString("[")
+	for _, v := range s.values {
+		ws := fmt.Sprintf(" %+v", v)
+		sb.WriteString(ws)
+	}
+	sb.WriteString(" ]")
+
+	return sb.String()
+}
+
+// String returns a string representation of the stack
+func (s *Stack[T]) String() string {
 	var sb strings.Builder
 
 	sb.WriteString("[")
