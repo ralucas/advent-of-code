@@ -1,7 +1,6 @@
 package day5
 
 import (
-	"fmt"
 	"log"
 	"strconv"
 	"strings"
@@ -128,7 +127,7 @@ func (d *Day) Part2() interface{} {
 
 	var starts []tuple
 	for _, op := range d.data.ops {
-		fmt.Printf("%s: %s\n", op.Name(), op.String())
+		// fmt.Printf("%s: %s\n", op.Name(), op.String())
 		if op.Name() == "appender" {
 			starts = append(starts, tuple{op: []operation{op}, value: op.Do(0), last: set.New(0)})
 		}
@@ -152,11 +151,10 @@ func (d *Day) Part2() interface{} {
 			}
 
 			if nextValue < 10000 {
-				cur.op = append(cur.op, op)
-				cur.value = nextValue
+				newOp := tuple{op: append(cur.op, op), value: nextValue}
 				results.Add(nextValue)
 				result += nextValue
-				stk.Push(cur)
+				stk.Push(newOp)
 			}
 		}
 	}
